@@ -1,0 +1,81 @@
+---
+name: DNS Control
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/dnscontrol.yaml
+      - dnsconfig.js
+      - dnsconfig-creds-sample.json
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/dnscontrol.yaml
+      - dnsconfig.js
+      - dnsconfig-creds-sample.json
+  schedule:
+    - cron: '0 0 * * 0,4'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gacts/install-dnscontrol@v1
+        with:
+          version: 4.23.0
+
+      - name: Run dnscontrol check
+        run: dnscontrol check
+
+  preview:
+    needs: check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gacts/install-dnscontrol@v1
+        with:
+          version: 4.23.0
+
+      - name: Run dnscontrol preview
+        id: preview
+        run: |
+          {
+            echo "result<<EOF"
+            dnscontrol --no-colors preview --creds dnsconfig-creds-sample.json
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+
+      - uses: unsplash/comment-on-pr@v1.3.0
+        if: steps.preview.outputs.result != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          check_for_duplicate_msg: true
+          msg: |
+            ```
+            ${{ steps.preview.outputs.result }}
+            ```
+
+  push:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gacts/install-dnscontrol@v1
+        with:
+          version: 4.23.0
+
+      - name: Run dnscontrol push
+        run: dnscontrol push --creds dnsconfig-creds-sample.json --notify
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          SHOUTRRR_DISCORD_URL: ${{ secrets.SHOUTRRR_DISCORD_URL }}

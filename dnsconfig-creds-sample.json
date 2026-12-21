@@ -1,0 +1,12 @@
+{
+    "notifications": {
+        "shoutrrr_url": "$SHOUTRRR_DISCORD_URL"
+    },
+    "digitalocean": {
+        "TYPE": "DIGITALOCEAN",
+        "token": "$DIGITALOCEAN_TOKEN"
+    },
+    "none": {
+        "TYPE": "NONE"
+    }
+}
