@@ -10,9 +10,9 @@ var REG_NONE = NewRegistrar("none");
 var DNS_DIGITALOCEAN = NewDnsProvider("digitalocean");
 
 DEFAULTS([
-    NAMESERVER_TTL("30m"),
-    PURGE,
-    DefaultTTL("1m"),
+  NAMESERVER_TTL("30m"),
+  PURGE,
+  DefaultTTL("1m"),
 ]);
 
 D("idn.apac.icpc.global", REG_NONE, DnsProvider(DNS_DIGITALOCEAN));
