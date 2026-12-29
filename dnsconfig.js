@@ -13,6 +13,8 @@ DEFAULTS([
 D("idn.apac.icpc.global", REG_NONE, DnsProvider(DNS_DIGITALOCEAN));
 
 D_EXTEND("idn.apac.icpc.global", [
+  CNAME("www", "@", TTL("4h")),
+
   A("@", "185.199.108.153", TTL("1h")),
   A("@", "185.199.109.153", TTL("1h")),
   A("@", "185.199.110.153", TTL("1h")),
