@@ -1,10 +1,3 @@
-var TTL_A = TTL("1h");
-var TTL_AAAA = TTL("1h");
-
-var TTL_CNAME = TTL("4h");
-var TTL_MX = TTL("4h");
-var TTL_TXT = TTL("4h");
-
 var REG_NONE = NewRegistrar("none");
 
 var DNS_DIGITALOCEAN = NewDnsProvider("digitalocean");
@@ -15,4 +8,18 @@ DEFAULTS([
   DefaultTTL("1m"),
 ]);
 
+
+
 D("idn.apac.icpc.global", REG_NONE, DnsProvider(DNS_DIGITALOCEAN));
+
+D_EXTEND("idn.apac.icpc.global", [
+  A("@", "185.199.108.153", TTL("1h")),
+  A("@", "185.199.109.153", TTL("1h")),
+  A("@", "185.199.110.153", TTL("1h")),
+  A("@", "185.199.111.153", TTL("1h")),
+  AAAA("@", "2606:50c0:8000::153", TTL("1h")),
+  AAAA("@", "2606:50c0:8001::153", TTL("1h")),
+  AAAA("@", "2606:50c0:8002::153", TTL("1h")),
+  AAAA("@", "2606:50c0:8003::153", TTL("1h")),
+  TXT("_github-pages-challenge-icpc-idn", "7a9ae66551c7af83d7c0ff52e92ccd", TTL("4h")),
+]);
