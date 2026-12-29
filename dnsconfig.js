@@ -24,6 +24,8 @@ D_EXTEND("idn.apac.icpc.global", [
   AAAA("@", "2606:50c0:8002::153", TTL("1h")),
   AAAA("@", "2606:50c0:8003::153", TTL("1h")),
   TXT("_github-pages-challenge-icpc-idn", "7a9ae66551c7af83d7c0ff52e92ccd", TTL("4h")),
+
+  TXT("_gh-icpc-idn-o", "acc060adfe", TTL("4h")),
 ]);
 
 D_EXTEND("contest.idn.apac.icpc.global", [
